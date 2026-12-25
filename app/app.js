@@ -597,6 +597,7 @@ function openSettings() {
       <div class="row" style="margin-top:.6rem"><button class="btn" data-do="offline">Download everything</button></div>
       <h3>Backup</h3><p class="muted">Your saved verses and notes exist only on this device. Clearing your browser data deletes them. Safari may also delete them if you do not open Selah for a week, unless it is on your Home Screen. Keep a copy.</p>
       <div class="row" style="margin-top:.6rem"><button class="btn" data-do="export">Save a backup</button><button class="btn" data-do="import">Restore a backup</button><input type="file" accept="application/json,.json" hidden></div>
+      <h3>What Selah costs</h3><p class="muted">Nothing, for good. Every feature is already open. There is no paid version, no ads and no account.</p>
       <h3>Where the text and notes come from</h3><div class="prose small">
       <p>Nothing in Selah is written by AI. Berean Standard Bible and its interlinear tables, World English Bible, King James Version and Young’s Literal Translation: public domain. Free Bible Version: © Jonathan Gallagher, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       <p>Tyndale Open Study Notes: © Tyndale House Publishers, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, reformatted. Jamieson-Fausset-Brown and John Gill: public domain. Commentators write from their own traditions and do not always agree.</p>

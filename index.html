@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The browser refuses any tracker, ad, checkout or outside server, because of this line. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selah: the Bible as a feed that ends</title>
 <meta name="description" content="The whole Bible, one verse to a screen, with study notes by named scholars. Free, no account, works offline.">
@@ -72,7 +74,7 @@ footer .fine { font-size: .9rem; max-width: 48rem; color: #bcc1d4; }
         <h1>The Bible, in a feed that ends.</h1>
         <p>Swipe through Scripture one verse at a time. Tap a verse to see what scholars say about it. When the chapter is over, Selah stops, so you can too.</p>
         <a class="btn" href="/app/">Start reading</a>
-        <p class="soft">Free, with no account and no ads. Works on iPhone, Android and computers.</p>
+        <p class="soft">Free forever, with no account and no ads. Works on iPhone, Android and computers.</p>
       </div>
       <div class="phone"><iframe src="/app/?demo#JHN.3.16" title="Selah, open at John 3:16. Try it here."></iframe><a href="/app/#JHN.3.16" aria-label="Open Selah at John 3:16"></a></div>
     </div>
@@ -118,8 +120,19 @@ footer .fine { font-size: .9rem; max-width: 48rem; color: #bcc1d4; }
     </section>
 
     <section>
+      <h2>Free, and it stays free.</h2>
+      <p>Selah has no paid version, no trial, no ads and no donation button. It can stay that way because there is very little to pay for.</p>
+      <dl>
+        <div><dt>No AI bill</dt><dd>The study notes are already written, by people. Opening one costs nothing.</dd></div>
+        <div><dt>No licence fees</dt><dd>Every translation and commentary is in the public domain or shared under an open licence.</dd></div>
+        <div><dt>No accounts to run</dt><dd>Your notes stay on your device, so there is no database of readers to pay for or protect.</dd></div>
+        <div><dt>No advertising</dt><dd>Selah buys no ads and shows none. The app is set up so your browser blocks trackers and checkouts.</dd></div>
+      </dl>
+    </section>
+
+    <section>
       <h2>Questions</h2>
-      <details><summary>What does it cost?</summary><p>Nothing. There is no paid version, trial or subscription. The texts and notes are in the public domain or shared under open licences.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing, now or later. Every feature is open to everyone from the start.</p></details>
       <details><summary>Where are the NIV and ESV?</summary><p>Publishers own those translations and charge apps to include them. The Berean Standard Bible reads much like them and was given to the public domain in 2023.</p></details>
       <details><summary>How do I put it on my phone?</summary><p>On iPhone, open the app in Safari, press Share, then Add to Home Screen. On Android, open it in Chrome, press the menu, then Install app.</p></details>
       <details><summary>Who can see my notes?</summary><p>Only you. Saved verses and notes stay in your browser and are never sent anywhere. That also means clearing your browser data deletes them, so save a backup from Settings.</p></details>

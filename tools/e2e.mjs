@@ -9,13 +9,15 @@ let server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', ROOT], {
 await new Promise((r) => setTimeout(r, 900));
 const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chrome' } : {});
 let ran = 0, failed = 0;
-async function test(name, fn, opts = {}) {
+async function test(name, fn, { expectBlocked, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true, ...opts });
   if (engine === 'chromium') await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: URL_ });
   const p = await ctx.newPage(), errors = [];
   // WebKit words a fetch cancelled by leaving the page as an access control error.
   p.on('pageerror', (e) => !/due to access control checks/.test(e.message) && errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/due to access control checks/.test(m.text()) && errors.push(m.text()));
-  try { await fn(p, ctx); assert.deepEqual(errors, [], 'no page errors'); console.log('ok  ', name); ran++; }
+  // The free promise: no tracker, ad, checkout or paid API is ever contacted.
+  p.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(URL_) && errors.push(`outside request: ${r.url()}`));
+  try { await fn(p, ctx); if (!expectBlocked) assert.deepEqual(errors, [], 'no page errors'); console.log('ok  ', name); ran++; }
   catch (e) { failed++; console.log('FAIL', name, '\n    ', e.message.split('\n').slice(0, 6).join('\n     ')); if (SHOTS) await p.screenshot({ path: `${SHOTS}/FAIL-${name.replace(/\W+/g, '-')}.png` }).catch(() => {}); }
   await ctx.close();
 }
@@ -141,6 +143,18 @@ await test('landing page: demo works and does not touch the reader’s place', a
 await test('landing page on a phone', async (p) => {
   await p.goto(URL_); await p.waitForTimeout(900); if (SHOTS) await p.screenshot({ path: `${SHOTS}/29-landing-phone.png`, fullPage: true }); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+await test('the browser blocks trackers, checkouts and outside servers', async (p) => {
+  for (const path of ['/', '/app/']) {
+    await p.goto(URL_ + path); await p.waitForTimeout(400);
+    const blocked = await p.evaluate(async () => {
+      const seen = []; document.addEventListener('securitypolicyviolation', (e) => seen.push(e.effectiveDirective));
+      await fetch('https://example.com/').catch(() => {});
+      for (const [tag, src] of [['script', 'https://js.stripe.com/v3/'], ['img', 'https://www.facebook.com/tr'], ['iframe', 'https://example.com/']]) { const el = document.createElement(tag); el.src = src; document.body.append(el); }
+      await new Promise((r) => setTimeout(r, 500)); return seen.map((d) => d.replace('-elem', '')).sort();
+    });
+    assert.deepEqual(blocked, ['connect-src', 'frame-src', 'img-src', 'script-src'], path);
+  }
+}, { expectBlocked: true });
 await test('offline: after download, everything works with the server switched off', async (p) => {
   await open(p); await p.evaluate(() => navigator.serviceWorker.ready); await p.getByRole('button', { name: 'Settings' }).click(); await p.getByRole('button', { name: 'Download everything' }).click(); await p.getByText('Everything is on this device').waitFor({ timeout: 120000 });
   server.kill(); await new Promise((r) => setTimeout(r, 400)); await assert.rejects(fetch(URL_));
