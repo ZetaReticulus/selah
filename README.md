@@ -33,7 +33,7 @@ The code licence does not cover the texts and fonts, which keep their own terms:
 | Tyndale Open Study Notes, © Tyndale House Publishers | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), reformatted |
 | Lexicon, STEPBible.org, Tyndale House Cambridge | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reformatted |
 | Cross-references, OpenBible.info | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed |
-| Topic lists, AO Lab | MIT |
+| Topic lists, AO Lab | [MIT](data/LICENSE-topics.txt) |
 | Fonts | [SIL Open Font License](fonts/OFL.txt) |
 
 Most of the data comes through the [Free Use Bible API](https://bible.helloao.org).
