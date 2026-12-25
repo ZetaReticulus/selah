@@ -5,4 +5,4 @@ set -e
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir dist
 git archive HEAD index.html 404.html sw.js manifest.webmanifest LICENSE app data fonts icons | tar -x -C dist
-npx -y wrangler@4 pages deploy dist --project-name "${PROJECT:-selah-bible}" --branch main --commit-dirty=true
+npx -y wrangler@4 pages deploy dist --project-name "${PROJECT:-selahbible}" --branch main --commit-dirty=true
