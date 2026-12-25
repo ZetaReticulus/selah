@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selah: the Bible, one verse at a time</title>
+<meta name="description" content="The whole Bible as a feed, one verse to a screen, with study notes by named scholars. Free, no account, works offline.">
+<meta name="theme-color" content="#d5e2f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Selah">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/app/style.css">
+<script type="module" src="/app/app.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24"><rect x="4" y="3" width="3.5" height="18" rx="1.75"/><rect x="16.5" y="3" width="3.5" height="18" rx="1.75"/><path d="M7.5 6h9M7.5 18h9M10 10h4M10 14h4"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8"/></symbol>
+  <symbol id="i-study" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M5 5h14M5 9.700h14M5 14.300h14M5 19h8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div id="sky" aria-hidden="true"></div>
+
+<nav id="tabs" aria-label="Main">
+  <a href="#today" data-tab="today"><svg><use href="#i-today"/></svg>Today</a>
+  <a href="#read" data-tab="read"><svg><use href="#i-read"/></svg>Read</a>
+  <a href="#explore" data-tab="explore"><svg><use href="#i-explore"/></svg>Explore</a>
+  <a href="#library" data-tab="library"><svg><use href="#i-save"/></svg>Library</a>
+</nav>
+
+<main>
+  <section id="today" class="page" hidden></section>
+  <section id="explore" class="page" hidden></section>
+  <section id="library" class="page" hidden></section>
+  <section id="read" hidden>
+    <header id="bar">
+      <button id="where" aria-label="Choose book and chapter"></button>
+      <button id="version" aria-label="Choose translation"></button>
+      <span></span>
+      <button id="listen" class="icon" aria-label="Read aloud" aria-pressed="false"><svg><use href="#i-play"/></svg></button>
+      <button id="passage" class="icon" aria-label="Show the whole chapter"><svg><use href="#i-page"/></svg></button>
+    </header>
+    <div id="feed" tabindex="0" role="region" aria-label="Verses. Use the up and down arrow keys to move."></div>
+    <div id="rail">
+      <button data-act="study"><svg><use href="#i-study"/></svg>Study</button>
+      <button data-act="save" aria-pressed="false"><svg><use href="#i-save"/></svg><span>Save</span></button>
+      <button data-act="note"><svg><use href="#i-note"/></svg>Note</button>
+      <button data-act="share"><svg><use href="#i-share"/></svg>Share</button>
+    </div>
+    <div id="player" hidden>
+      <button data-play="voice"></button>
+      <button data-play="rate"></button>
+      <button data-play="stop">Stop</button>
+    </div>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <header>
+    <button id="sheet-back" class="icon" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <h2 id="sheet-title" tabindex="-1"></h2>
+    <button id="sheet-close" class="icon" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div id="sheet-body"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Selah needs JavaScript to show the text.</noscript>
+</body>
+</html>

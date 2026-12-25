@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selah: the Bible as a feed that ends</title>
+<meta name="description" content="The whole Bible, one verse to a screen, with study notes by named scholars. Free, no account, works offline.">
+<meta name="theme-color" content="#d5e2f3">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root { --ink: #1b2440; --soft: #4a526c; --serif: 'Gentium Book Plus', Georgia, serif; --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 1.125rem/1.6 var(--sans); color: var(--ink); background: linear-gradient(#d5e2f3, #fbe3d6 900px, #f4f5ee 1700px, #fff 2600px, #fcecc6 82%, #f8cdb8); }
+.wrap { max-width: 70rem; margin: auto; padding: 0 1.5rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
+.mark { display: flex; align-items: center; gap: .6rem; font: 1.6rem/1 var(--serif); }
+.mark img { width: 2.25rem; border-radius: .55rem; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 6.5vw, 4.75rem); line-height: 1.04; letter-spacing: -.015em; }
+h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; margin-bottom: 1rem; }
+h3 { font-size: 1.125rem; }
+p { max-width: 36rem; text-wrap: pretty; }
+.soft { color: var(--soft); }
+.btn { display: inline-block; padding: .85rem 1.7rem; border-radius: 2rem; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding-block: 2rem 6rem; }
+.hero p { margin: 1.5rem 0 2rem; font-size: 1.25rem; }
+.hero .soft { font-size: 1rem; margin: 1rem 0 0; }
+.phone { position: relative; justify-self: center; width: 23rem; max-width: 100%; height: 46rem; border-radius: 3rem; padding: .6rem; background: #0b1030; box-shadow: 0 2.5rem 5rem -1.5rem rgb(27 36 64 / .45); }
+.phone iframe { width: 100%; height: 100%; border: 0; border-radius: 2.45rem; background: #d5e2f3; }
+.phone a { display: none; }
+section { padding-block: 5rem; }
+.day { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; margin-top: 2.5rem; }
+.day div { border-radius: 1.4rem; padding: 1.25rem; min-height: 17rem; display: flex; flex-direction: column; justify-content: center; font: 1.12rem/1.4 var(--serif); }
+.day small { font: .9rem var(--sans); margin-top: .9rem; opacity: .85; }
+.study { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: start; }
+.sheet { background: #fbfcfe; border-radius: 1.75rem; padding: 2rem; box-shadow: 0 1.5rem 3.5rem -1.5rem rgb(27 36 64 / .3); }
+.sheet .v { font: 1.4rem/1.45 var(--serif); color: #a11d38; }
+.sheet h3 { margin-top: 1.5rem; font-size: 1.05rem; }
+.sheet p { font-family: var(--serif); }
+.sheet .src { font: .9rem var(--sans); color: var(--soft); }
+.words { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.words span { border: 1px solid rgb(27 36 64 / .16); border-radius: .8rem; padding: .45rem .8rem; text-align: center; font-size: .95rem; }
+.words b { display: block; font: 1.35rem var(--serif); }
+.words i { display: block; font-size: .85rem; color: var(--soft); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+dt { font-weight: 700; } dd { margin: 0; color: var(--soft); }
+details { border-top: 1px solid rgb(27 36 64 / .25); max-width: 48rem; }
+summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; }
+details p { padding-bottom: 1.25rem; max-width: 42rem; }
+footer { background: linear-gradient(#0b1030, #251c44); color: #f3eee4; padding-block: 6rem 3rem; }
+footer .btn { background: #f3eee4; color: #171638; margin: 1rem 0 5rem; }
+footer .fine { font-size: .9rem; max-width: 48rem; color: #bcc1d4; }
+@media (max-width: 860px) {
+  .hero, .study { grid-template-columns: 1fr; gap: 2.5rem; } .hero { padding-bottom: 3rem; } section { padding-block: 3.5rem; }
+  .phone { height: 40rem; width: 20rem; } .phone iframe { pointer-events: none; }
+  .phone a { display: block; position: absolute; inset: 0; border-radius: 3rem; }
+  .day { grid-template-columns: repeat(5, 11.5rem); overflow-x: auto; margin-inline: -1.5rem; padding-inline: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="mark"><img src="/icons/icon.svg" alt="">Selah</span><a href="/app/">Open the app</a></header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>The Bible, in a feed that ends.</h1>
+        <p>Swipe through Scripture one verse at a time. Tap a verse to see what scholars say about it. When the chapter is over, Selah stops, so you can too.</p>
+        <a class="btn" href="/app/">Start reading</a>
+        <p class="soft">Free, with no account and no ads. Works on iPhone, Android and computers.</p>
+      </div>
+      <div class="phone"><iframe src="/app/?demo#JHN.3.16" title="Selah, open at John 3:16. Try it here."></iframe><a href="/app/#JHN.3.16" aria-label="Open Selah at John 3:16"></a></div>
+    </div>
+
+    <section>
+      <h2>Every chapter is a day.</h2>
+      <p>The light behind the words moves as you read. The first verse is dawn and the last is dusk, so you can feel how far you have come without a counter. Then it gets dark, and the feed stops.</p>
+      <div class="day">
+        <div style="background:linear-gradient(#d5e2f3,#fbe3d6)">In the beginning God created the heavens and the earth.<small>Genesis 1:1</small></div>
+        <div style="background:linear-gradient(#cfe4f5,#f4f5ee)">God called the expanse “sky.” And there was evening, and there was morning — the second day.<small>Genesis 1:8</small></div>
+        <div style="background:linear-gradient(#c9e2f7,#fff)">God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well.<small>Genesis 1:16</small></div>
+        <div style="background:linear-gradient(#dccfe8,#f8cdb8)">And God looked upon all that He had made, and indeed, it was very good. And there was evening, and there was morning — the sixth day.<small>Genesis 1:31</small></div>
+        <div style="background:linear-gradient(#0b1030,#251c44);color:#f3eee4;font-size:1.5rem">Genesis 1 ends here.</div>
+      </div>
+    </section>
+
+    <section class="study">
+      <div>
+        <h2>Every note has a name on it.</h2>
+        <p>Selah does not use AI to explain the Bible. The notes come from published commentaries, and each one says who wrote it. You will find at least one on 99% of verses.</p>
+        <p style="margin-top:1rem">You can also see the Greek or Hebrew word by word. Tap any word for its dictionary entry and the other places it appears.</p>
+      </div>
+      <div class="sheet">
+        <p class="v">For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.</p>
+        <h3>Study note</h3>
+        <p>The truth that God loved the world is basic to Christian understanding (1 Jn 4:9-10). God’s love extends beyond the limits of race and nation, even to those who oppose him.</p>
+        <p class="src">Tyndale Open Study Notes</p>
+        <h3>In Greek</h3>
+        <div class="words"><span><b lang="grc">Οὕτως</b><i>Houtōs</i>so</span><span><b lang="grc">ἠγάπησεν</b><i>ēgapēsen</i>loved</span><span><b lang="grc">Θεὸς</b><i>Theos</i>God</span><span><b lang="grc">κόσμον</b><i>kosmon</i>world</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What else is in it</h2>
+      <dl>
+        <div><dt>Five translations</dt><dd>Berean Standard, Free Bible, World English, King James and Young’s Literal. Compare them on any verse.</dd></div>
+        <div><dt>Plans that wait for you</dt><dd>John in three weeks, the whole Bible in a year, or one you make yourself. Miss a day and nothing is overdue.</dd></div>
+        <div><dt>Hands-free reading</dt><dd>Selah reads each verse aloud and moves on by itself. A human narrator reads whole chapters.</dd></div>
+        <div><dt>The verse in its place</dt><dd>See the full chapter with one tap, so a verse is never cut off from what surrounds it.</dd></div>
+        <div><dt>Verses for a hard day</dt><dd>Chosen verses on comfort, courage, forgiveness, peace and thirteen other topics.</dd></div>
+        <div><dt>Offline</dt><dd>Download everything once and read on a plane or in the bush.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <details><summary>What does it cost?</summary><p>Nothing. There is no paid version, trial or subscription. The texts and notes are in the public domain or shared under open licences.</p></details>
+      <details><summary>Where are the NIV and ESV?</summary><p>Publishers own those translations and charge apps to include them. The Berean Standard Bible reads much like them and was given to the public domain in 2023.</p></details>
+      <details><summary>How do I put it on my phone?</summary><p>On iPhone, open the app in Safari, press Share, then Add to Home Screen. On Android, open it in Chrome, press the menu, then Install app.</p></details>
+      <details><summary>Who can see my notes?</summary><p>Only you. Saved verses and notes stay in your browser and are never sent anywhere. That also means clearing your browser data deletes them, so save a backup from Settings.</p></details>
+    </section>
+  </main>
+</div>
+<footer><div class="wrap">
+  <h2>One chapter, then stop.</h2>
+  <a class="btn" href="/app/">Start reading</a>
+  <p class="fine">Scripture shown here is from the Berean Standard Bible, public domain. Tyndale Open Study Notes © Tyndale House Publishers, CC BY-SA 4.0. Full credits are in the app under Settings.</p>
+</div></footer>
+</body>
+</html>
